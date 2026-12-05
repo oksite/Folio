@@ -6,7 +6,7 @@ A minimal, portfolio-first [Hexo](https://hexo.io/) theme crafted for software e
 
 **Zero build dependencies** (pure EJS templates + single-file semantic CSS tokens + vanilla JS). Ready out of the box and designed for effortless deployment on **GitHub Pages**.
 
-- Live Demo: [oksite.net](http://oksite.net)
+- Live Demo: [oksite.github.io](https://oksite.github.io/)
 - License: [MIT](./LICENSE)
 
 ---
