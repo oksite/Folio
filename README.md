@@ -4,7 +4,7 @@
 
 **零构建依赖**（纯 EJS 模板 + 单文件 CSS Token + 原生 JS），开箱即用，天然适合搭配 **GitHub Pages** 部署个人博客与项目作品集。
 
-- 在线演示：[oksite.net](http://oksite.net)
+- 在线演示：[oksite.net](https://oksite.github.io)
 - 开源协议：[MIT](./LICENSE)
 
 ---
