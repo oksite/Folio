@@ -1,27 +1,29 @@
 # Folio
 
-一个面向工程师与独立开发者的极简、作品集优先（Portfolio-First）的 [Hexo](https://hexo.io/) 主题。
+English | [简体中文](./README.zh-CN.md)
 
-**零构建依赖**（纯 EJS 模板 + 单文件 CSS Token + 原生 JS），开箱即用，天然适合搭配 **GitHub Pages** 部署个人博客与项目作品集。
+A minimal, portfolio-first [Hexo](https://hexo.io/) theme crafted for software engineers and indie builders.
 
-- 在线演示：[oksite.github.io](https://oksite.github.io)
-- 开源协议：[MIT](./LICENSE)
+**Zero build dependencies** (pure EJS templates + single-file semantic CSS tokens + vanilla JS). Ready out of the box and designed for effortless deployment on **GitHub Pages**.
 
----
-
-## 特性
-
-- **作品集优先的首页布局**：个人名片 Hero + 工程聚焦概览卡（Focus Card）+ 精选项目网格 + 最新文章列表。
-- **独立的 `/projects/` 作品集页面**：通过配置集中管理项目简介、技术栈、核心工程亮点与外部链接。
-- **无闪屏深浅色切换**：自动跟随系统 `prefers-color-scheme`，支持手动切换并通过 `localStorage` 持久化。
-- **零构建链依赖**：无需 Stylus / Sass / Webpack / Tailwind 编译，仅依赖 Hexo 默认的 `hexo-renderer-ejs`。
-- **响应式与 SEO 友好**：内置 Open Graph、Twitter Card、Canonical URL 与移动端抽屉导航。
+- Live Demo: [oksite.net](http://oksite.net)
+- License: [MIT](./LICENSE)
 
 ---
 
-## 快速开始
+## Features
 
-### 1. 初始化 Hexo 站点（已有站点可跳过）
+- **Portfolio-First Homepage**: Personal hero card, Engineering Focus overview card, featured projects grid, and recent writing feed.
+- **Dedicated `/projects/` Showcase**: Manage project summaries, tech stacks, architectural highlights, and external links cleanly from a single config file.
+- **Flicker-Free Light & Dark Mode**: Automatically follows `prefers-color-scheme` with manual toggle and `localStorage` persistence.
+- **Zero Build Toolchain**: No Stylus, Sass, Webpack, or Tailwind build step required—only Hexo's built-in `hexo-renderer-ejs`.
+- **Responsive & SEO-Ready**: Built-in Open Graph, Twitter Card, Canonical URLs, and mobile drawer navigation.
+
+---
+
+## Quick Start
+
+### 1. Initialize a Hexo Site (skip if you already have one)
 
 ```bash
 npm install -g hexo-cli
@@ -30,52 +32,52 @@ cd my-blog
 npm install
 ```
 
-### 2. 安装 Folio 主题
+### 2. Install Folio
 
-支持以下任意一种方式（推荐方式 A）：
+Choose any of the installation methods below (Option A is recommended):
 
-#### 方式 A：通过 npm 直接安装 GitHub 仓库（推荐，升级方便）
+#### Option A: Install directly from GitHub via npm (Recommended)
 
 ```bash
 npm install github:oksite/Folio
 ```
 
-#### 方式 B：通过 Git Submodule 安装
+#### Option B: Install as a Git Submodule
 
 ```bash
 git submodule add https://github.com/oksite/Folio.git themes/folio
 ```
 
-#### 方式 C：直接克隆到 `themes/folio`
+#### Option C: Clone directly into `themes/folio`
 
 ```bash
 git clone https://github.com/oksite/Folio.git themes/folio
 ```
 
-### 3. 启用主题
+### 3. Activate the Theme
 
-修改博客根目录的 `_config.yml`，将 `theme` 设置为 `folio`：
+Update your site's root `_config.yml`:
 
 ```yaml
 theme: folio
 ```
 
-### 4. 配置个人信息与项目列表
+### 4. Configure Your Profile & Projects
 
-建议在**博客根目录**新建 `_config.folio.yml`（Hexo 5+ 原生支持），这样后续升级主题时不会覆盖你的个人配置。
+Create a `_config.folio.yml` file in your **Hexo site root** (supported natively since Hexo 5.0). This keeps your personal settings separate from theme source files so upgrades stay conflict-free.
 
-参考模板见本仓库的 [`_config.yml`](./_config.yml)，最简示例：
+See [`_config.yml`](./_config.yml) for all available options. Minimal example:
 
 ```yaml
 profile:
   name: Your Name
   eyebrow: SOFTWARE ENGINEER & BUILDER
-  role: 全栈工程师 / 独立开发者
-  bio: 热爱开源、工具链与极简产品设计。
+  role: Full-Stack Engineer / Indie Builder
+  bio: Focused on local-first software, developer tools, and minimal product design.
   github: https://github.com/yourname
   focus_label: ENGINEERING FOCUS
   focus_badge: Open Source
-  focus_title: 系统架构 · 开源工具 · 工程实践
+  focus_title: Systems Architecture · Open Source · Engineering
   stack:
     - TypeScript
     - Rust
@@ -83,75 +85,82 @@ profile:
     - Node.js
 
 menu:
-  首页: /
-  项目: /projects/
-  文章: /archives/
-  关于: /about/
+  Home: /
+  Projects: /projects/
+  Writing: /archives/
+  About: /about/
+
+home:
+  projects_eyebrow: SELECTED WORK
+  projects_title: Selected Projects
+  projects_subtitle: Representative open-source projects and engineering work.
+  posts_eyebrow: WRITING
+  posts_title: Recent Posts
 
 projects:
   - id: my-awesome-project
     name: My Awesome Project
     featured: true
-    status: 开源发布
-    category: 桌面应用 / 工具
-    summary: 一句话介绍这个项目的核心价值。
+    status: Open Source
+    category: Desktop App / Developer Tool
+    summary: A concise one-line summary describing what this project solves.
     highlights:
-      - 核心技术亮点一
-      - 核心技术亮点二
+      - Key architectural or engineering highlight #1
+      - Key architectural or engineering highlight #2
     stack:
       - TypeScript
       - Rust
     links:
-      - label: GitHub 仓库
+      - label: GitHub
         url: https://github.com/yourname/my-awesome-project
         external: true
-      - label: 架构详情
+      - label: Details
         url: /projects/#my-awesome-project
 
 footer:
-  note: 保持专注，持续构建。
+  note: Stay focused and keep building reliable software.
   powered_by: true
 ```
 
-### 5. 创建「项目」与「关于」页面
+### 5. Create the `projects` and `about` Pages
 
-Folio 默认导航包含 `/projects/` 与 `/about/` 两个独立页面，在博客根目录执行：
+Folio's default navigation links to `/projects/` and `/about/`. Generate both pages from your Hexo site root:
 
 ```bash
 hexo new page projects
 hexo new page about
 ```
 
-然后编辑 `source/projects/index.md`，**务必指定 `layout: projects`**：
+Edit `source/projects/index.md` and **be sure to set `layout: projects`**:
 
 ```markdown
 ---
-title: 项目作品
+title: Projects
 layout: projects
-description: 以下是我主导设计与工程落地的代表性项目。
+description: Selected open-source projects, architecture notes, and developer tools.
 ---
 ```
 
-编辑 `source/about/index.md`，用 Markdown 编写你的个人介绍即可。
+Edit `source/about/index.md` with your personal bio in standard Markdown.
 
-### 6. 本地预览
+### 6. Preview Locally
 
 ```bash
 hexo clean && hexo server
 ```
 
-打开浏览器访问 `http://localhost:4000`。
+Visit `http://localhost:4000` in your browser.
 
 ---
 
-## 部署到 GitHub Pages
+## Deploying to GitHub Pages
 
-### 方式一：GitHub Actions 自动部署（推荐）
+### Option 1: Automatic Deployment with GitHub Actions (Recommended)
 
-1. 在 GitHub 上创建仓库（例如 `<username>.github.io`），将你的 Hexo 源码推送上去。
-2. 在博客根目录 `_config.yml` 中配置正确的 `url`（例如 `https://<username>.github.io`；若部署在子路径仓库 `<username>.github.io/<repo>`，请同时配置 `url: https://<username>.github.io/<repo>`）。
-3. 在仓库的 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
-4. 在博客仓库中新建 `.github/workflows/pages.yml`：
+1. Push your Hexo site repository to GitHub (e.g., `<username>.github.io`).
+2. Set `url` properly in your site's root `_config.yml` (e.g., `https://<username>.github.io`, or `https://<username>.github.io/<repo>` for project sites).
+3. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+4. Create `.github/workflows/pages.yml` in your blog repository:
 
 ```yaml
 name: Deploy Hexo Blog to GitHub Pages
@@ -209,11 +218,11 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-每次推送代码到 `main` 分支后，GitHub Actions 会自动构建并发布站点。
+Every push to `main` will automatically build and publish your blog.
 
-### 方式二：使用 `hexo-deployer-git` 本地一键部署
+### Option 2: One-Command Deploy via `hexo-deployer-git`
 
-在博客根目录 `_config.yml` 中配置：
+Configure the `deploy` block in your root `_config.yml`:
 
 ```yaml
 deploy:
@@ -222,7 +231,7 @@ deploy:
   branch: main
 ```
 
-然后执行：
+Then run:
 
 ```bash
 hexo clean && hexo deploy
@@ -230,44 +239,44 @@ hexo clean && hexo deploy
 
 ---
 
-## 配置项速查
+## Configuration Reference
 
-| 配置块 | 说明 |
+| Section | Description |
 | :--- | :--- |
-| `profile` | 首页名片、副标题、`eyebrow`、简介、GitHub 链接、右侧 Focus Card 标题/徽章/技术栈 |
-| `menu` | 顶部导航菜单项（`名称: 路径`） |
-| `home` | 首页「精选项目」与「最近文章」区域的 eyebrow、标题与副标题 |
-| `projects_page` | `/projects/` 页面默认 eyebrow、标题与描述（可被页面 front-matter 覆盖） |
-| `archive` | `/archives/` 页面副标题 |
-| `projects` | 项目列表，`featured: true` 会同时展示在首页与 `/projects/` |
-| `footer` | 页脚签名（`note`）与是否显示 `Powered by Hexo & Folio`（`powered_by`） |
+| `profile` | Homepage hero info, `eyebrow`, bio, GitHub URL, and Focus Card badge/title/stack |
+| `menu` | Top navigation bar links (`Label: /path/`) |
+| `home` | Eyebrows, headings, and subtitles for the homepage projects and posts sections |
+| `projects_page` | Default eyebrow, title, and description for `/projects/` (overridden by front-matter) |
+| `archive` | Optional subtitle displayed on `/archives/` |
+| `projects` | Portfolio items; items with `featured: true` appear on both the homepage and `/projects/` |
+| `footer` | Footer note (`note`) and optional `Powered by Hexo & Folio` toggle (`powered_by`) |
 
 ---
 
-## 目录结构
+## Directory Structure
 
 ```text
 Folio/
-├── _config.yml                # 主题默认配置与示例
-├── package.json               # 支持 npm / GitHub 直接安装 (hexo-theme-folio)
+├── _config.yml                # Default theme config & examples
+├── package.json               # Enables npm / GitHub installation (hexo-theme-folio)
 ├── layout/
-│   ├── layout.ejs             # 全局页面骨架
-│   ├── index.ejs              # 首页（Hero + 精选项目 + 最近文章）
-│   ├── projects.ejs           # 独立作品集页 (/projects/)
-│   ├── archive.ejs            # 归档 / 分类 / 标签列表页
+│   ├── layout.ejs             # Base HTML shell
+│   ├── index.ejs              # Homepage (Hero + Featured Projects + Recent Posts)
+│   ├── projects.ejs           # Dedicated portfolio page (/projects/)
+│   ├── archive.ejs            # Archive / Category / Tag listings
 │   ├── category.ejs
 │   ├── tag.ejs
-│   ├── post.ejs               # 文章详情页
-│   ├── page.ejs               # 普通独立页面（如 /about/）
+│   ├── post.ejs               # Article detail page
+│   ├── page.ejs               # Standalone pages (e.g., /about/)
 │   └── _partials/
-│       ├── head.ejs           # Meta / OG / 主题防闪屏脚本
-│       ├── header.ejs         # 顶部导航与深浅色切换
-│       ├── footer.ejs         # 页脚
-│       └── post-card.ejs      # 文章列表卡片
+│       ├── head.ejs           # Meta tags, Open Graph & anti-FOUC theme script
+│       ├── header.ejs         # Navigation bar & light/dark toggle
+│       ├── footer.ejs         # Site footer
+│       └── post-card.ejs      # Post list row component
 └── source/
-    ├── css/style.css          # 单文件语义 CSS Token 样式表
-    ├── js/site.js             # 深浅色切换与移动端菜单交互
-    └── favicon.svg            # 自适应深浅色 SVG 图标
+    ├── css/style.css          # Single-file semantic CSS token stylesheet
+    ├── js/site.js             # Theme toggle & mobile menu interactions
+    └── favicon.svg            # Adaptive light/dark SVG favicon
 ```
 
 ---
