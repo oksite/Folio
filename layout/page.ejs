@@ -1,0 +1,7 @@
+<article class="article shell narrow page-article">
+  <header class="article-header">
+    <p class="eyebrow"><%= page.eyebrow || ((page.path || '').startsWith('about') ? 'PROFILE' : 'PAGE') %></p>
+    <h1><%= page.title %></h1>
+  </header>
+  <div class="article-content"><%- page.content %></div>
+</article>

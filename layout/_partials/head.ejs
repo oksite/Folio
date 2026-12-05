@@ -1,0 +1,67 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<%
+  const profile = theme.profile || {};
+  const siteTitle = config.title || profile.name || 'Folio';
+  const siteDesc = config.description || profile.bio || '';
+  const siteSubtitle = config.subtitle || profile.role || '';
+
+  let pageTitle = siteTitle;
+  let pageDesc = page.description || page.excerpt || '';
+
+  if (page.__index || is_home()) {
+    pageTitle = siteSubtitle ? `${siteTitle} · ${siteSubtitle}` : siteTitle;
+    pageDesc = siteDesc;
+  } else if (is_post()) {
+    pageTitle = `${page.title} · ${siteTitle}`;
+    pageDesc = pageDesc || strip_html(page.content || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  } else if (is_page()) {
+    pageTitle = `${page.title} · ${siteTitle}`;
+    pageDesc = pageDesc || siteDesc;
+  } else if (is_archive()) {
+    if (page.year && page.month) {
+      pageTitle = `${page.year} 年 ${String(page.month).padStart(2, '0')} 月归档 · ${siteTitle}`;
+      pageDesc = `${siteTitle} ${page.year} 年 ${page.month} 月的全部文章。${siteDesc}`;
+    } else if (page.year) {
+      pageTitle = `${page.year} 年归档 · ${siteTitle}`;
+      pageDesc = `${siteTitle} ${page.year} 年的全部文章。${siteDesc}`;
+    } else {
+      pageTitle = `所有文章 · ${siteTitle}`;
+      pageDesc = `${siteTitle} 的文章归档，共 ${site.posts.length} 篇。${siteDesc}`;
+    }
+  } else if (is_category()) {
+    pageTitle = `分类：${page.category} · ${siteTitle}`;
+    pageDesc = `${siteTitle} 中「${page.category}」分类下的文章。${siteDesc}`;
+  } else if (is_tag()) {
+    pageTitle = `标签：${page.tag} · ${siteTitle}`;
+    pageDesc = `${siteTitle} 中与「${page.tag}」相关的文章。${siteDesc}`;
+  } else if (page.title) {
+    pageTitle = `${page.title} · ${siteTitle}`;
+    pageDesc = pageDesc || siteDesc;
+  } else {
+    pageDesc = pageDesc || siteDesc;
+  }
+
+  pageDesc = strip_html(String(pageDesc || '')).replace(/\s+/g, ' ').trim().slice(0, 160);
+  const canonical = full_url_for(page.path || '');
+  const ogType = is_post() ? 'article' : 'website';
+%>
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= pageDesc %>">
+<% if (config.keywords) { %><meta name="keywords" content="<%= Array.isArray(config.keywords) ? config.keywords.join(', ') : config.keywords %>"><% } %>
+<meta name="author" content="<%= config.author || profile.name || '' %>">
+<link rel="canonical" href="<%- canonical %>">
+<meta property="og:type" content="<%= ogType %>">
+<meta property="og:title" content="<%= pageTitle %>">
+<meta property="og:description" content="<%= pageDesc %>">
+<meta property="og:url" content="<%- canonical %>">
+<meta property="og:site_name" content="<%= siteTitle %>">
+<meta property="og:locale" content="<%= (config.language || 'zh-CN').replace('-', '_') %>">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="<%= pageTitle %>">
+<meta name="twitter:description" content="<%= pageDesc %>">
+<link rel="icon" type="image/svg+xml" href="<%- url_for('/favicon.svg') %>">
+<link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||''}catch(e){}</script>

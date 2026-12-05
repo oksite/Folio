@@ -1,0 +1,140 @@
+<%
+  const profile = theme.profile || {};
+  const home = theme.home || {};
+  const menu = theme.menu || {};
+  const allProjects = Array.isArray(theme.projects) ? theme.projects : [];
+  const featuredProjects = allProjects.filter(p => p && p.featured);
+  const stackList = Array.isArray(profile.stack) ? profile.stack : [];
+  const hasProjectsPage = allProjects.length > 0 || Object.values(menu).includes('/projects/');
+  const hasAboutPage = Object.values(menu).includes('/about/');
+%>
+
+<div class="hero-band">
+  <section class="hero shell">
+    <div class="hero-copy">
+      <% if (profile.eyebrow) { %>
+        <p class="eyebrow"><%= profile.eyebrow %></p>
+      <% } %>
+      <h1><%= profile.name || config.title || 'Folio' %><span class="accent">.</span></h1>
+      <% if (profile.role) { %>
+        <p class="hero-role"><%= profile.role %></p>
+      <% } %>
+      <% if (profile.bio) { %>
+        <p class="hero-bio"><%= profile.bio %></p>
+      <% } %>
+      <div class="hero-links">
+        <% if (hasProjectsPage) { %>
+          <a class="button primary" href="<%- url_for('/projects/') %>">查看项目 <span>→</span></a>
+        <% } else { %>
+          <a class="button primary" href="<%- url_for('/archives/') %>">浏览文章 <span>→</span></a>
+        <% } %>
+        <% if (hasAboutPage) { %>
+          <a class="button secondary" href="<%- url_for('/about/') %>">关于我</a>
+        <% } %>
+        <% if (profile.github) { %>
+          <a class="text-link" href="<%= profile.github %>" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        <% } %>
+      </div>
+    </div>
+
+    <aside class="focus-card" aria-label="工程聚焦与核心技术栈">
+      <div class="focus-header">
+        <span class="focus-kicker">
+          <span class="status-dot" aria-hidden="true"></span>
+          <%= profile.focus_label || 'ENGINEERING FOCUS' %>
+        </span>
+        <% if (profile.focus_badge) { %>
+          <span class="focus-badge"><%= profile.focus_badge %></span>
+        <% } %>
+      </div>
+
+      <% if (profile.focus_title) { %>
+        <p class="focus-title"><%= profile.focus_title %></p>
+      <% } %>
+
+      <% if (featuredProjects.length) { %>
+        <div class="focus-projects">
+          <% featuredProjects.forEach(proj => { %>
+            <a class="focus-project-item" href="<%- url_for('/projects/#' + proj.id) %>">
+              <div>
+                <span class="focus-project-name"><%= proj.name %></span>
+                <span class="focus-project-cat"><%= proj.category %></span>
+              </div>
+              <span class="focus-project-arrow" aria-hidden="true">↗</span>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (stackList.length) { %>
+        <p class="focus-stack-label">CORE STACK</p>
+        <div class="stack-pills">
+          <% stackList.forEach(item => { %><span class="stack-pill"><%= item %></span><% }) %>
+        </div>
+      <% } %>
+    </aside>
+  </section>
+</div>
+
+<% if (featuredProjects.length) { %>
+<section class="home-section shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow"><%= home.projects_eyebrow || 'SELECTED WORK' %></p>
+      <h2><%= home.projects_title || '精选项目' %></h2>
+      <% if (home.projects_subtitle) { %>
+        <p class="section-sub"><%= home.projects_subtitle %></p>
+      <% } %>
+    </div>
+    <a class="text-link" href="<%- url_for('/projects/') %>">全部项目 <span>→</span></a>
+  </div>
+
+  <div class="projects-grid">
+    <% featuredProjects.forEach(proj => { %>
+      <article class="project-card">
+        <div class="project-meta-top">
+          <span class="project-category"><%= proj.category %></span>
+          <% if (proj.status) { %><span class="project-status"><%= proj.status %></span><% } %>
+        </div>
+        <h3><a href="<%- url_for('/projects/#' + proj.id) %>"><%= proj.name %></a></h3>
+        <p class="project-summary"><%= proj.summary %></p>
+        <% if (proj.highlights && proj.highlights.length) { %>
+          <ul class="project-highlights">
+            <% proj.highlights.slice(0, 2).forEach(point => { %>
+              <li><%= point %></li>
+            <% }) %>
+          </ul>
+        <% } %>
+        <div class="project-card-footer">
+          <% if (proj.stack && proj.stack.length) { %>
+            <div class="stack-pills">
+              <% proj.stack.slice(0, 5).forEach(tech => { %><span class="stack-pill"><%= tech %></span><% }) %>
+            </div>
+          <% } %>
+          <% if (proj.links && proj.links.length) { %>
+            <div class="project-links">
+              <% proj.links.forEach(link => { %>
+                <a class="project-link" href="<%= link.external ? link.url : url_for(link.url) %>"<%- link.external ? ' target="_blank" rel="noreferrer"' : '' %>><%= link.label %> <span><%= link.external ? '↗' : '→' %></span></a>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="posts-section shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow"><%= home.posts_eyebrow || 'WRITING' %></p>
+      <h2><%= home.posts_title || '最近文章' %></h2>
+    </div>
+    <a class="text-link" href="<%- url_for('/archives/') %>">查看全部 <span>→</span></a>
+  </div>
+  <div class="post-list">
+    <% page.posts.each(item => { %><%- partial('_partials/post-card', { item }) %><% }) %>
+  </div>
+  <% if (page.total > 1) { %><nav class="pagination"><%- paginator({ prev_text: '← 上一页', next_text: '下一页 →' }) %></nav><% } %>
+</section>

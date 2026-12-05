@@ -1,0 +1,20 @@
+<article class="article shell narrow">
+  <header class="article-header">
+    <a class="back-link" href="<%- url_for('/archives/') %>">← 返回文章列表</a>
+    <h1><%= page.title %></h1>
+    <div class="article-meta">
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY 年 MM 月 DD 日') %></time>
+      <span>·</span>
+      <span><%= Math.max(1, Math.ceil(strip_html(page.content).length / 400)) %> 分钟阅读</span>
+      <% if (page.categories && page.categories.length) { %>
+        <span>·</span>
+        <% page.categories.each(cat => { %><a class="post-cat" href="<%- url_for(cat.path) %>"><%= cat.name %></a><% }) %>
+      <% } %>
+    </div>
+  </header>
+  <div class="article-content"><%- page.content %></div>
+  <footer class="article-footer">
+    <% if (page.tags && page.tags.length) { %><div class="tags"><% page.tags.each(tag => { %><a href="<%- url_for(tag.path) %>">#<%= tag.name %></a><% }) %></div><% } %>
+    <div class="post-nav"><% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>">← <%= page.prev.title %></a><% } else { %><span></span><% } %><% if (page.next) { %><a href="<%- url_for(page.next.path) %>"><%= page.next.title %> →</a><% } %></div>
+  </footer>
+</article>

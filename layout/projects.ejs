@@ -1,0 +1,58 @@
+<%
+  const projects = Array.isArray(theme.projects) ? theme.projects : [];
+  const projectsPage = theme.projects_page || {};
+%>
+
+<section class="projects-page shell">
+  <header class="projects-page-header">
+    <p class="eyebrow"><%= page.eyebrow || projectsPage.eyebrow || 'PROJECTS' %></p>
+    <h1><%= page.title || projectsPage.title || '精选项目' %></h1>
+    <p><%= page.description || projectsPage.description || '这里汇总了我的代表性项目、技术选型与核心工程实践。' %></p>
+  </header>
+
+  <div class="project-detail-list">
+    <% projects.forEach(proj => { %>
+      <article class="project-detail-card" id="<%= proj.id %>">
+        <div class="project-detail-left">
+          <div class="project-meta-top">
+            <span class="project-category"><%= proj.category %></span>
+            <% if (proj.status) { %><span class="project-status"><%= proj.status %></span><% } %>
+          </div>
+          <h2><%= proj.name %></h2>
+          <p class="project-summary"><%= proj.summary %></p>
+
+          <% if (proj.stack && proj.stack.length) { %>
+            <p class="project-detail-heading">技术栈</p>
+            <div class="stack-pills">
+              <% proj.stack.forEach(tech => { %><span class="stack-pill"><%= tech %></span><% }) %>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="project-detail-right">
+          <% if (proj.highlights && proj.highlights.length) { %>
+            <div>
+              <p class="project-detail-heading">核心架构与工程亮点</p>
+              <ul class="project-highlights">
+                <% proj.highlights.forEach(point => { %>
+                  <li><%= point %></li>
+                <% }) %>
+              </ul>
+            </div>
+          <% } %>
+
+          <%
+            const detailLinks = (proj.links || []).filter(l => l.url !== `/projects/#${proj.id}`);
+          %>
+          <% if (detailLinks.length) { %>
+            <div class="project-links">
+              <% detailLinks.forEach(link => { %>
+                <a class="project-link" href="<%= link.external ? link.url : url_for(link.url) %>"<%- link.external ? ' target="_blank" rel="noreferrer"' : '' %>><%= link.label %> <span><%= link.external ? '↗' : '→' %></span></a>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>

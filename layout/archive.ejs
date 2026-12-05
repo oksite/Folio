@@ -1,0 +1,14 @@
+<%
+  const archive = theme.archive || {};
+%>
+<section class="archive shell">
+  <header class="archive-header">
+    <p class="eyebrow">ARCHIVE</p>
+    <h1><% if (is_category()) { %>分类：<%= page.category %><% } else if (is_tag()) { %>标签：<%= page.tag %><% } else if (page.year && page.month) { %><%= page.year %> 年 <%= String(page.month).padStart(2, '0') %> 月<% } else if (page.year) { %><%= page.year %> 年<% } else if (page.archive) { %>所有文章<% } else { %><%= page.title || '所有文章' %><% } %></h1>
+    <p><% if (is_category() || is_tag()) { %>共 <%= page.posts.length %> 篇相关记录。<% } else { %>共 <%= site.posts.length %> 篇记录<%= archive.subtitle ? '，' + archive.subtitle : '。' %><% } %></p>
+  </header>
+  <% let currentYear = ''; page.posts.each(item => { const year = date(item.date, 'YYYY'); if (year !== currentYear) { currentYear = year; %><h2 class="year"><%= year %></h2><% } %>
+    <%- partial('_partials/post-card', { item }) %>
+  <% }) %>
+  <% if (page.total > 1) { %><nav class="pagination"><%- paginator({ prev_text: '← 上一页', next_text: '下一页 →' }) %></nav><% } %>
+</section>

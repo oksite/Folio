@@ -1,0 +1,17 @@
+<%
+  const footer = theme.footer || {};
+  const profile = theme.profile || {};
+  const showPoweredBy = footer.powered_by !== false;
+%>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p><%= footer.note || '' %></p>
+    <p class="footer-meta">
+      <span>© <%= new Date().getFullYear() %> <%= profile.name || config.author || config.title || 'Folio' %></span>
+      <% if (showPoweredBy) { %>
+        <span aria-hidden="true">·</span>
+        <span>Powered by <a href="https://hexo.io" target="_blank" rel="noreferrer">Hexo</a> &amp; <a href="https://github.com/oksite/Folio" target="_blank" rel="noreferrer">Folio</a></span>
+      <% } %>
+    </p>
+  </div>
+</footer>

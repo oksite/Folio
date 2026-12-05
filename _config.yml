@@ -1,0 +1,98 @@
+# ==============================================================================
+# Folio Theme Configuration
+# 建议在你的 Hexo 博客根目录新建 `_config.folio.yml` 覆盖以下配置，
+# 以便升级主题时不产生冲突。
+# ==============================================================================
+
+# 个人信息与首页名片
+profile:
+  name: Your Name
+  eyebrow: SOFTWARE ENGINEER & BUILDER
+  role: 全栈工程师 / 独立开发者
+  bio: 热爱开源、工具链与极简产品设计。在这里记录工程实践、架构思考与持续打磨的作品。
+  location: Earth
+  email: you@example.com
+  github: https://github.com/yourname
+  focus_label: ENGINEERING FOCUS
+  focus_badge: Open Source
+  focus_title: 系统架构 · 开源工具 · 工程实践
+  stack:
+    - TypeScript
+    - Node.js
+    - Go
+    - Rust
+    - React
+    - SQLite
+
+# 顶部主导航（标题: 路径）
+menu:
+  首页: /
+  项目: /projects/
+  文章: /archives/
+  关于: /about/
+
+# 首页分区标题文案
+home:
+  projects_eyebrow: SELECTED WORK
+  projects_title: 精选项目
+  projects_subtitle: 代表性的开源作品、产品实践与工程沉淀。
+  posts_eyebrow: WRITING
+  posts_title: 最近文章
+
+# 项目页 (/projects/) 默认文案（可被 source/projects/index.md 的 front-matter 覆盖）
+projects_page:
+  eyebrow: PROJECTS
+  title: 精选项目
+  description: 这里汇总了我的代表性项目、技术选型与核心工程实践。
+
+# 归档页 (/archives/) 副标题（留空则仅显示文章篇数）
+archive:
+  subtitle: 记录技术探索、工程实践与个人思考。
+
+# 项目作品集列表
+# featured: true 的项目会展示在首页的工程概览卡与精选项目区；
+# 所有项目均会完整展示在 /projects/ 页面。
+projects:
+  - id: starter-app
+    name: Starter Desktop App
+    featured: true
+    status: 开源发布 · 持续迭代
+    category: 跨平台桌面应用
+    summary: 一款注重本地体验与响应速度的轻量级跨平台桌面工具，展示你在架构设计与工程落地方面的代表作。
+    highlights:
+      - 清晰的分层架构与本地持久化方案，保障离线可用与数据安全
+      - 完善的自动化测试与 GitHub Actions 跨平台发布流程
+    stack:
+      - TypeScript
+      - Rust
+      - SQLite
+      - GitHub Actions
+    links:
+      - label: GitHub 仓库
+        url: https://github.com/yourname/starter-app
+        external: true
+      - label: 架构详情
+        url: /projects/#starter-app
+
+  - id: starter-cli
+    name: Starter CLI
+    featured: true
+    status: 个人维护
+    category: 研发效能工具
+    summary: 面向日常研发工作流的命令行效率工具，开箱即用、零外部运行时依赖。
+    highlights:
+      - 声明式配置与友好交互提示，降低团队上手成本
+      - 单二进制分发，支持 macOS、Linux 与 Windows
+    stack:
+      - Go
+      - CLI
+    links:
+      - label: GitHub 仓库
+        url: https://github.com/yourname/starter-cli
+        external: true
+
+# 页脚配置
+footer:
+  note: 保持好奇，持续构建有价值的作品。
+  # 是否显示 "Powered by Hexo & Folio"
+  powered_by: true

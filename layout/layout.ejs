@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <%- partial('_partials/head') %>
+</head>
+<body>
+  <%- partial('_partials/header') %>
+  <main id="content"><%- body %></main>
+  <%- partial('_partials/footer') %>
+  <script src="<%- url_for('/js/site.js') %>"></script>
+</body>
+</html>

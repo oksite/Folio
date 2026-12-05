@@ -1,0 +1,18 @@
+<article class="post-row">
+  <div class="post-date"><time datetime="<%= date_xml(item.date) %>"><%= date(item.date, 'MM.DD') %></time></div>
+  <div class="post-summary">
+    <% if (item.categories && item.categories.length) { %>
+      <div class="post-row-head">
+        <% item.categories.limit(1).forEach(cat => { %>
+          <a class="post-cat" href="<%- url_for(cat.path) %>"><%= cat.name %></a>
+        <% }) %>
+      </div>
+    <% } %>
+    <h2><a href="<%- url_for(item.path) %>"><%= item.title %></a></h2>
+    <p class="excerpt"><%= truncate(strip_html(item.description || item.excerpt || item.content), { length: 120 }) %></p>
+    <% if (item.tags && item.tags.length) { %>
+      <div class="tags"><% item.tags.limit(4).forEach(tag => { %><span>#<%= tag.name %></span><% }) %></div>
+    <% } %>
+  </div>
+  <a class="row-arrow" href="<%- url_for(item.path) %>" aria-label="阅读 <%= item.title %>">↗</a>
+</article>

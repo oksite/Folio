@@ -1,0 +1,34 @@
+{
+  "name": "hexo-theme-folio",
+  "version": "1.0.0",
+  "description": "A minimal, portfolio-first Hexo theme with zero build dependencies, light/dark mode, and project showcase.",
+  "keywords": [
+    "hexo",
+    "hexo-theme",
+    "portfolio",
+    "blog",
+    "minimal",
+    "github-pages"
+  ],
+  "homepage": "https://github.com/oksite/Folio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oksite/Folio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oksite/Folio/issues"
+  },
+  "author": "oksite",
+  "license": "MIT",
+  "files": [
+    "layout/",
+    "source/",
+    "_config.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "hexo": ">=6.0.0",
+    "hexo-renderer-ejs": ">=2.0.0"
+  }
+}
